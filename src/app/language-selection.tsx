@@ -20,12 +20,12 @@ export default function LanguageSelection() {
   const { selectedLanguage, setSelectedLanguage } = useLanguageStore();
   const posthog = usePostHog();
   // The choice is only saved when the user confirms it.
-  const [selectedCode, setSelectedCode] = useState<LanguageCode>(selectedLanguage ?? 'es');
+  const [selectedCode, setSelectedCode] = useState<LanguageCode>(selectedLanguage ?? 'en');
 
   const query = search.trim().toLowerCase();
   const visibleLanguages = languages.filter(
-    ({ name, nativeName }) =>
-      name.toLowerCase().includes(query) || nativeName.toLowerCase().includes(query),
+    ({ name, englishName, nativeName }) =>
+      [name, englishName, nativeName].some((text) => text.toLowerCase().includes(query)),
   );
   // Prevents confirming a language that the search has hidden.
   const canConfirm = visibleLanguages.some(({ code }) => code === selectedCode);
@@ -66,7 +66,7 @@ export default function LanguageSelection() {
           <View className="mt-3 h-11 flex-row items-center">
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel="Go back"
+              accessibilityLabel="Kembali"
               className="-ml-2 size-11 items-center justify-center active:opacity-60"
               onPress={goHome}
             >
@@ -81,7 +81,7 @@ export default function LanguageSelection() {
               accessibilityRole="header"
               className="flex-1 text-center font-poppins-semibold text-lg text-text-primary"
             >
-              Choose a language
+              Pilih bahasa
             </Text>
             {/* Same width as the back button, so the title stays centered. */}
             <View className="-mr-2 w-11" />
@@ -94,19 +94,19 @@ export default function LanguageSelection() {
               tintColor={colors.textSecondary}
             />
             <TextInput
-              accessibilityLabel="Search languages"
+              accessibilityLabel="Cari bahasa"
               autoCapitalize="none"
               autoCorrect={false}
               className="auth-input ml-4 flex-1"
               onChangeText={setSearch}
-              placeholder="Search languages"
+              placeholder="Cari bahasa"
               placeholderTextColor={colors.textSecondary}
               returnKeyType="search"
               value={search}
             />
           </View>
 
-          <Text className="mt-6 font-poppins-semibold text-h4 text-text-primary">Popular</Text>
+          <Text className="mt-6 font-poppins-semibold text-h4 text-text-primary">Populer</Text>
 
           <View accessibilityRole="radiogroup" className="mt-4">
             {visibleLanguages.map((language) => (
@@ -121,7 +121,7 @@ export default function LanguageSelection() {
 
           {visibleLanguages.length === 0 && (
             <Text className="body-medium py-8 text-center text-text-secondary">
-              No languages found. Try another name.
+              Bahasa tidak ditemukan. Coba nama lain.
             </Text>
           )}
 
@@ -134,7 +134,7 @@ export default function LanguageSelection() {
             }`}
             onPress={confirmLanguage}
           >
-            <Text className="h4 text-white">Confirm</Text>
+            <Text className="h4 text-white">Konfirmasi</Text>
           </Pressable>
         </View>
 

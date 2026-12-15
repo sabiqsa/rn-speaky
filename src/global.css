@@ -92,6 +92,16 @@
   box-shadow: 0 2px 8px rgba(13, 19, 43, 0.08);
 }
 
+/* What the teacher says, at the bottom of the audio lesson card. */
+@utility call-bubble {
+  min-height: 68px;
+  justify-content: center;
+  padding: 12px 16px;
+  border-radius: 16px;
+  background-color: var(--color-background);
+  box-shadow: 0 2px 8px rgba(13, 19, 43, 0.06);
+}
+
 /* Fill of the main auth button. Uses hex colors so the gradient also works on native. */
 @utility bg-button-gradient {
   background-image: linear-gradient(90deg, #5b3bf6 0%, #5f43ee 50%, #7a5cf5 100%);

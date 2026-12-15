@@ -27,12 +27,12 @@ export default function SignUp() {
 
   return (
     <AuthScreen
-      title="Create your account"
-      subtitle="Start your language journey today ✨"
-      submitLabel="Sign Up"
+      title="Buat akunmu"
+      subtitle="Mulai belajar bahasa baru hari ini ✨"
+      submitLabel="Daftar"
       showPassword
-      switchPrompt="Already have an account?"
-      switchLabel="Log in"
+      switchPrompt="Sudah memiliki akun?"
+      switchLabel="Masuk"
       switchHref="/sign-in"
       onSubmit={handleSubmit}
     />

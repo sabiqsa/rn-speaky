@@ -1,0 +1,15 @@
+[project]
+name = "vision-agent"
+version = "0.1.0"
+description = "The AI language teacher that joins the audio lessons."
+requires-python = ">=3.12,<3.14"
+dependencies = [
+  # Version 45 and up start the audio connection with a message that is too big for one packet. Stream then
+  # never answers, and the teacher cannot hear the student.
+  "cryptography>=44,<45",
+  "python-dotenv>=1.1.1",
+  "vision-agents[gemini,getstream]>=0.9.0,<0.10",
+]
+
+[tool.uv]
+package = false

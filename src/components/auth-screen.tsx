@@ -90,7 +90,7 @@ export function AuthScreen({
         await setActive({ session: createdSessionId });
         posthog?.capture('social_sign_in_completed', { strategy });
       } else if (signUp?.status === 'missing_requirements') {
-        setErrorMessage('Your account needs more details before you can continue.');
+        setErrorMessage('Akunmu memerlukan data tambahan sebelum kamu dapat melanjutkan.');
       }
       // Otherwise the user closed the browser, which is not an error.
     } catch (error) {
@@ -112,7 +112,7 @@ export function AuthScreen({
         >
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel="Go back"
+            accessibilityLabel="Kembali"
             className="-ml-4 mt-3 size-11 items-center justify-center active:opacity-60"
             onPress={handleBack}
           >
@@ -155,9 +155,9 @@ export function AuthScreen({
           {showPassword && (
             <View className="outline-card mt-4 h-20 flex-row items-center pl-4 pr-1">
               <View className="flex-1">
-                <Text className="body-small text-text-secondary">Password</Text>
+                <Text className="body-small text-text-secondary">Kata sandi</Text>
                 <TextInput
-                  accessibilityLabel="Password"
+                  accessibilityLabel="Kata sandi"
                   autoCapitalize="none"
                   autoComplete="new-password"
                   autoCorrect={false}
@@ -172,7 +172,7 @@ export function AuthScreen({
               </View>
               <Pressable
                 accessibilityRole="button"
-                accessibilityLabel={isPasswordVisible ? 'Hide password' : 'Show password'}
+                accessibilityLabel={isPasswordVisible ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'}
                 className="size-11 items-center justify-center active:opacity-60"
                 onPress={() => setIsPasswordVisible(!isPasswordVisible)}
               >
@@ -209,7 +209,7 @@ export function AuthScreen({
 
           <View className="h-15 flex-row items-center gap-4 pt-3">
             <View className="h-px flex-1 bg-border" />
-            <Text className="body-large text-text-secondary">or continue with</Text>
+            <Text className="body-large text-text-secondary">atau lanjutkan dengan</Text>
             <View className="h-px flex-1 bg-border" />
           </View>
 
@@ -224,7 +224,7 @@ export function AuthScreen({
               >
                 <Image source={icon} className="size-6.5" contentFit="contain" />
                 <Text className="body-large ml-8 text-text-primary">
-                  Continue with {name}
+                  Lanjutkan dengan {name}
                 </Text>
               </Pressable>
             ))}

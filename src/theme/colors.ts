@@ -39,5 +39,11 @@ export const colors = {
 
   // Lesson cards
   lessonDone: '#5FBF35',
-  lessonActive: '#FAF9FF',
+  lessonActive: '#EDE4FC',
+  lessonBorder: '#CBB8F2',
+  lessonBadge: '#DCCDFB',
+
+  // Audio lesson
+  callEnd: '#EE4B43',
+  callScene: '#F3F0FD',
 } as const;

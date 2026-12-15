@@ -44,14 +44,14 @@ export function OnboardingHero() {
 
         <View className="absolute left-[245px] top-[8px] h-[52px] w-[94px] items-center justify-center rounded-2xl bg-bubble-purple rotate-[11deg]">
           <Text allowFontScaling={false} className="font-poppins-medium text-h3 text-lingua-deep-purple">
-            ¡Hola!
+            مرحبًا!
           </Text>
           <View className="absolute -bottom-3 left-[21px] size-0 border-r-[20px] border-t-[13px] border-r-transparent border-t-bubble-purple" />
         </View>
 
         <View className="absolute left-[278px] top-[105px] h-[50px] w-[84px] items-center justify-center rounded-2xl bg-bubble-red rotate-[11deg]">
           <Text allowFontScaling={false} className="font-poppins-medium text-h3 text-bubble-red-text">
-            你好!
+            안녕!
           </Text>
           <View className="absolute -bottom-3 left-[19px] size-0 border-r-[20px] border-t-[13px] border-r-transparent border-t-bubble-red" />
         </View>

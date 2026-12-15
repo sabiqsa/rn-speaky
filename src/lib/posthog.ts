@@ -32,7 +32,7 @@ export const posthog: PostHog | null = token
       // SDK-native log capture. Only lines emitted through `posthog.logger` are exported;
       // console output and the app's existing logging are not routed here.
       logs: {
-        serviceName: 'wangsit-learn-language',
+        serviceName: 'rn-speaky',
         serviceVersion: Constants.expoConfig?.version,
         environment: __DEV__ ? 'development' : 'production',
       },

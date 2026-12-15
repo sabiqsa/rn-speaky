@@ -26,7 +26,7 @@ export function PlanItem({
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={`${title}, ${subtitle}, ${isDone ? 'done' : 'not done'}`}
+      accessibilityLabel={`${title}, ${subtitle}, ${isDone ? 'selesai' : 'belum selesai'}`}
       className="h-[67px] flex-row items-center pl-0.5 pr-3 active:opacity-60"
       onPress={onPress}
     >

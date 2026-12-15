@@ -1,17 +1,20 @@
 import type { ImageProps } from 'expo-image';
 
 // To add a language: add its code here, then its details in data/languages.ts.
-export type LanguageCode = 'en' | 'es' | 'fr' | 'ja' | 'ko' | 'de' | 'zh';
+export type LanguageCode = 'en' | 'ar' | 'ja' | 'ko';
 
 export type Language = {
   code: LanguageCode;
+  /** Shown in the app, in Indonesian. */
   name: string;
+  /** Used in the instructions of the AI teacher, which are in English. */
+  englishName: string;
   nativeName: string;
   /** Flag image URL. Uses a country code (jp), not a language code (ja). */
   flag: string;
-  /** Sample text for the language list, such as "28.4M". */
+  /** Sample text for the language list, such as "12,7 juta". */
   learners: string;
-  /** Used to greet the user, such as "Hola". */
+  /** Used to greet the user, such as "Hello". */
   greeting: string;
 };
 

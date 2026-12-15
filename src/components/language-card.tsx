@@ -16,7 +16,7 @@ export function LanguageCard({ language, isSelected, onPress }: LanguageCardProp
   return (
     <Pressable
       accessibilityRole="radio"
-      accessibilityLabel={`${language.name}, ${language.learners} learners`}
+      accessibilityLabel={`${language.name}, ${language.learners} pembelajar`}
       aria-checked={isSelected}
       className={`h-21 flex-row items-center rounded-[20px] border-[1.5px] pl-3 pr-4.5 active:opacity-60 ${
         isSelected ? 'border-lingua-purple bg-bubble-purple' : 'border-surface bg-background'
@@ -28,14 +28,12 @@ export function LanguageCard({ language, isSelected, onPress }: LanguageCardProp
           source={language.flag}
           className="size-full"
           contentFit="cover"
-          // The stars of the Chinese flag are on the left, so a centered crop would cut them off.
-          contentPosition={language.code === 'zh' ? 'left' : 'center'}
         />
       </View>
 
       <View className="ml-5 flex-1 gap-0.5">
         <Text className="h4 text-text-primary">{language.name}</Text>
-        <Text className="body-small text-text-secondary">{language.learners} learners</Text>
+        <Text className="body-small text-text-secondary">{language.learners} pembelajar</Text>
       </View>
 
       {isSelected ? (

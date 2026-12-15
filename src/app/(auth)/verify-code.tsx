@@ -74,17 +74,17 @@ export default function VerifyCode() {
     <KeyboardAvoidingView behavior="padding" className="flex-1 items-center justify-center px-6">
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel="Close"
+        accessibilityLabel="Tutup"
         className="absolute inset-0 bg-text-primary/50"
         onPress={() => router.back()}
       />
 
       <View accessibilityViewIsModal className="w-full max-w-sm rounded-3xl bg-background p-6">
-        <Text className="h2 text-center text-text-primary">Check your email</Text>
+        <Text className="h2 text-center text-text-primary">Periksa emailmu</Text>
         <Text className="body-medium mt-2 text-center text-text-secondary">
-          We sent a verification code to{' '}
-          <Text className="font-poppins-medium text-text-primary">{email || 'your email'}</Text>.
-          Enter it below to continue.
+          Kami telah mengirim kode verifikasi ke{' '}
+          <Text className="font-poppins-medium text-text-primary">{email || 'emailmu'}</Text>.
+          Masukkan kode tersebut di bawah ini untuk melanjutkan.
         </Text>
 
         <View className="mt-6 h-14">
@@ -106,7 +106,7 @@ export default function VerifyCode() {
           {/* One invisible input covers the boxes, so paste and autofill work.
               It is not fully transparent, because iOS ignores touches on invisible views. */}
           <TextInput
-            accessibilityLabel="6-digit verification code"
+            accessibilityLabel="Kode verifikasi 6 digit"
             autoComplete="one-time-code"
             autoFocus
             caretHidden

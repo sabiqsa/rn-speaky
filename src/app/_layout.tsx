@@ -9,6 +9,7 @@ import { PostHogProvider } from 'posthog-react-native';
 import { useEffect, useRef, useState } from 'react';
 
 import { posthog } from '@/lib/posthog';
+import { disconnectStream } from '@/lib/stream';
 import { useLanguageStore } from '@/store/language-store';
 import { fontAssets } from '@/theme';
 
@@ -107,6 +108,13 @@ function RootNavigator() {
       posthog.identify(userId, properties);
     }
   }, [userId, user?.id, primaryEmail, fullName]);
+
+  // The next user must not reuse the Stream connection of the previous one.
+  useEffect(() => {
+    if (isAuthLoaded && !isSignedIn) {
+      disconnectStream().catch((error) => console.warn('Could not disconnect from Stream', error));
+    }
+  }, [isAuthLoaded, isSignedIn]);
 
   useEffect(() => {
     if (isReady) {

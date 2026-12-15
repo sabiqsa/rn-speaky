@@ -23,11 +23,11 @@ export default function SignIn() {
 
   return (
     <AuthScreen
-      title="Welcome back"
-      subtitle="Continue your language journey ✨"
-      submitLabel="Sign In"
-      switchPrompt="Don't have an account?"
-      switchLabel="Sign up"
+      title="Selamat datang kembali"
+      subtitle="Lanjutkan perjalanan belajar bahasamu ✨"
+      submitLabel="Masuk"
+      switchPrompt="Belum memiliki akun?"
+      switchLabel="Daftar"
       switchHref="/sign-up"
       onSubmit={handleSubmit}
     />

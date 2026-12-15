@@ -46,3 +46,7 @@ example
 # design references and prompts, kept local
 prompt_material/
 prompts/
+
+# Python service
+.venv/
+__pycache__/

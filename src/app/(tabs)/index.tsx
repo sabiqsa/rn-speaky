@@ -48,7 +48,7 @@ export default function Home() {
         <View className="mt-3 h-11 flex-row items-center pr-1">
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel={`Learning ${language.name}. Change language`}
+            accessibilityLabel={`Sedang belajar ${language.name}. Ganti bahasa`}
             className="ml-1 size-8.5 overflow-hidden rounded-full border border-border active:opacity-60"
             hitSlop={6}
             onPress={() => router.push('/language-selection')}
@@ -57,8 +57,6 @@ export default function Home() {
               source={language.flag}
               className="size-full"
               contentFit="cover"
-              // The stars of the Chinese flag are on the left, so a centered crop would cut them off.
-              contentPosition={language.code === 'zh' ? 'left' : 'center'}
             />
           </Pressable>
           <Text
@@ -71,7 +69,7 @@ export default function Home() {
 
           <View
             accessible
-            accessibilityLabel={`${progress.streakDays} day streak`}
+            accessibilityLabel={`${progress.streakDays} hari berturut-turut`}
             className="flex-row items-center gap-1"
           >
             <Image source={images.streakFire} className="size-9" contentFit="contain" />
@@ -87,7 +85,7 @@ export default function Home() {
         </View>
 
         <View className="mt-5 h-30 overflow-hidden rounded-[18px] bg-goal px-5 pt-3.5">
-          <Text className="font-poppins-medium text-body-medium text-text-primary">Daily goal</Text>
+          <Text className="font-poppins-medium text-body-medium text-text-primary">Target harian</Text>
           <View className="mt-1 flex-row items-baseline gap-1.5">
             <Text className="font-poppins-bold text-[26px] leading-9 text-text-primary">
               {todayXp}
@@ -96,7 +94,7 @@ export default function Home() {
           </View>
           <View
             accessibilityRole="progressbar"
-            accessibilityLabel="Daily goal"
+            accessibilityLabel="Target harian"
             aria-valuemin={0}
             aria-valuemax={progress.dailyGoalXp}
             aria-valuenow={todayXp}
@@ -116,10 +114,10 @@ export default function Home() {
           />
           <Image source={images.palace} className="absolute -right-9 top-0 size-50" />
 
-          <Text className="body-medium text-white">Continue learning</Text>
+          <Text className="body-medium text-white">Lanjutkan belajar</Text>
           <Text className="h2 mt-0.5 text-white">{language.name}</Text>
           <Text className="body-medium mt-0.5 text-white">
-            {currentUnit ? `${currentUnit.level} • Unit ${currentUnit.order}` : 'Lessons coming soon'}
+            {currentUnit ? `${currentUnit.level} • Unit ${currentUnit.order}` : 'Pelajaran segera hadir'}
           </Text>
           <Pressable
             accessibilityRole="button"
@@ -131,27 +129,27 @@ export default function Home() {
             }}
           >
             <Text className="font-poppins-medium text-body-medium text-lingua-deep-purple">
-              {currentUnit ? 'Continue' : 'Explore'}
+              {currentUnit ? 'Lanjutkan' : 'Jelajahi'}
             </Text>
           </Pressable>
         </View>
 
         <View className="mb-2 mt-6 flex-row items-center justify-between px-0.5">
-          <Text className="font-poppins-semibold text-h4 text-text-primary">Today’s plan</Text>
+          <Text className="font-poppins-semibold text-h4 text-text-primary">Rencana hari ini</Text>
           <Pressable
             accessibilityRole="button"
             className="active:opacity-60"
             hitSlop={12}
             onPress={() => router.push('/learn')}
           >
-            <Text className="h4 text-lingua-deep-purple">View all</Text>
+            <Text className="h4 text-lingua-deep-purple">Lihat semua</Text>
           </Pressable>
         </View>
 
         {todayLesson ? (
           <>
             <PlanItem
-              title="Lesson"
+              title="Pelajaran"
               subtitle={todayLesson.title}
               icon={
                 <SymbolView
@@ -168,7 +166,7 @@ export default function Home() {
               }}
             />
             <PlanItem
-              title="AI Conversation"
+              title="Percakapan AI"
               subtitle={conversation?.scenario ?? todayLesson.goal}
               icon={
                 <SymbolView
@@ -187,8 +185,8 @@ export default function Home() {
               }}
             />
             <PlanItem
-              title="New words"
-              subtitle={`${todayLesson.vocabulary.length} words`}
+              title="Kosakata baru"
+              subtitle={`${todayLesson.vocabulary.length} kata`}
               icon={<Image source={images.ghost} className="size-6" />}
               iconClassName="bg-plan-red"
               onPress={() => {
@@ -199,7 +197,7 @@ export default function Home() {
           </>
         ) : (
           <Text className="body-medium px-0.5 py-6 text-text-secondary">
-            We are still preparing {language.name} lessons. Check back soon!
+            Pelajaran {language.name} masih kami siapkan. Nantikan, ya!
           </Text>
         )}
       </ScrollView>

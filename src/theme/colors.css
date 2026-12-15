@@ -36,5 +36,11 @@
 
   /* Lesson cards */
   --color-lesson-done: #5fbf35;
-  --color-lesson-active: #faf9ff;
+  --color-lesson-active: #ede4fc;
+  --color-lesson-border: #cbb8f2;
+  --color-lesson-badge: #dccdfb;
+
+  /* Audio lesson */
+  --color-call-end: #ee4b43;
+  --color-call-scene: #f3f0fd;
 }

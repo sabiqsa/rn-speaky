@@ -17,12 +17,12 @@ import {
 import { useLanguageStore } from '@/store/language-store';
 import { colors } from '@/theme';
 
-const tabs = ['Lessons', 'Practice'] as const;
+const tabs = ['Pelajaran', 'Latihan'] as const;
 
 export default function Learn() {
   const insets = useSafeAreaInsets();
   const selectedLanguage = useLanguageStore((state) => state.selectedLanguage);
-  const [activeTab, setActiveTab] = useState<(typeof tabs)[number]>('Lessons');
+  const [activeTab, setActiveTab] = useState<(typeof tabs)[number]>('Pelajaran');
   const [selectedLessonId, setSelectedLessonId] = useState<string | null>(null);
 
   // The root layout opens the language selection when there is no language.
@@ -53,7 +53,7 @@ export default function Learn() {
           <View className="flex-row items-start px-4.5" style={{ paddingTop: insets.top + 16 }}>
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel="Back to Home"
+              accessibilityLabel="Kembali ke Beranda"
               className="-ml-2 mt-1 size-9 items-center justify-center active:opacity-60"
               hitSlop={8}
               onPress={() => router.navigate('/')}
@@ -71,7 +71,7 @@ export default function Learn() {
                 {unit?.title}
               </Text>
               <Text className="body-medium text-text-secondary">
-                Unit {unit?.order} • {completedCount} / {lessons.length} lessons
+                Unit {unit?.order} • {completedCount} / {lessons.length} pelajaran
               </Text>
             </View>
 
@@ -107,8 +107,8 @@ export default function Learn() {
           })}
         </View>
 
-        {activeTab === 'Lessons' ? (
-          <View className="mt-5 gap-2 px-4.5">
+        {activeTab === 'Pelajaran' ? (
+          <View className="mt-5 gap-2.5 px-4.5">
             {lessons.map((lesson, index) => (
               <LessonCard
                 key={lesson.id}
@@ -116,13 +116,20 @@ export default function Learn() {
                 number={index + 1}
                 isCompleted={isLessonCompleted(lesson.id)}
                 isSelected={lesson.id === selectedLesson?.id}
-                onPress={() => setSelectedLessonId(lesson.id)}
+                onPress={() => {
+                  setSelectedLessonId(lesson.id);
+                  // Not push: a double tap would open the lesson twice, with two teachers talking at once.
+                  router.navigate({
+                    pathname: '/learn/[lessonId]',
+                    params: { lessonId: lesson.id },
+                  });
+                }}
               />
             ))}
           </View>
         ) : (
           <Text className="body-medium px-4.5 py-10 text-center text-text-secondary">
-            Practice is coming soon. Pick a lesson to keep learning!
+            Latihan segera hadir. Pilih pelajaran untuk terus belajar!
           </Text>
         )}
       </ScrollView>
