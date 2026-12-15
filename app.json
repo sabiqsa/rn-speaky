@@ -5,21 +5,20 @@
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "wangsitlearnlanguage",
+    "scheme": "speaky",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "bundleIdentifier": "com.anonymous.wangsit-learn-language"
+      "bundleIdentifier": "com.sabiqsa.speaky"
     },
     "android": {
-      "package": "com.anonymous.wangsitlearnlanguage",
+      "package": "com.sabiqsa.speaky",
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false,
-      "package": "com.anonymous.wangsitlearnlanguage"
+      "predictiveBackGestureEnabled": false
     },
     "web": {
       "output": "server",
