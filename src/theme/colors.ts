@@ -22,4 +22,10 @@ export const colors = {
   border: '#E5E7EB',
   surface: '#F6F7FB',
   background: '#FFFFFF',
+
+  // Speech bubbles
+  bubbleBlue: '#EEF5FD',
+  bubblePurple: '#F6F6FD',
+  bubbleRed: '#FCF3EE',
+  bubbleRedText: '#E8281E',
 } as const;

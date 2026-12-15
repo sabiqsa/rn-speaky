@@ -211,10 +211,7 @@ Use `StyleSheet` or inline styles for these React Native components/scenarios in
 | ------------------------------ | ---------------------------------------------------------------------------------------- | ------------------------------------- |
 | **SafeAreaView**               | From `react-native` or `react-native-safe-area-context` — className not supported        | Inline styles or `StyleSheet`         |
 | **Button**                     | Only supports `title` and `onPress` props — cannot customize background, border, padding | `TouchableOpacity` with custom styles |
-| **KeyboardAvoidingView**       | Behavior props not supported by className                                                | Inline styles or `StyleSheet`         |
 | **Modal**                      | `visible`, `transparent` props                                                           | Inline styles                         |
-| **ScrollView**                 | `contentContainerStyle`, `indicatorStyle`                                                | `StyleSheet`                          |
-| **TextInput**                  | Input-specific props like `underlineColorAndroid`                                        | Inline styles                         |
 | **Animated.View**              | Animated style values                                                                    | `StyleSheet` with animated values     |
 | **Dynamic styles**             | Styles calculated at runtime                                                             | `StyleSheet.create()` or inline       |
 | **Platform-specific**          | iOS-only or Android-only props                                                           | Conditional inline styles             |
@@ -222,6 +219,19 @@ Use `StyleSheet` or inline styles for these React Native components/scenarios in
 | **Shadow (iOS/Android)**       | Different shadow syntax per platform                                                     | `StyleSheet` with platform checks     |
 | **Transform arrays**           | Complex transform combinations                                                           | `StyleSheet`                          |
 | **Z-index**                    | Sometimes needs explicit StyleSheet                                                      | `StyleSheet`                          |
+
+### Components That Must Use className
+
+The installed NativeWind version supports these. Do not use `StyleSheet` or inline styles for them:
+
+| Component                  | Use                                                                                  |
+| -------------------------- | ------------------------------------------------------------------------------------ |
+| **TextInput**              | `className`. Input-only props such as `placeholderTextColor` stay as props           |
+| **ScrollView**             | `className` and `contentContainerClassName`                                          |
+| **KeyboardAvoidingView**   | `className`. `behavior` stays a prop                                                 |
+| **Image** (`expo-image`)   | `className`, with `Image` imported from `@/components/image`. Required for SVG files |
+
+Prefer the Tailwind scale (`h-20`, `gap-2`) and the text utilities in `global.css` (`h2`, `body-large`) over arbitrary values like `h-[81px]`.
 
 ### When to Use StyleSheet
 

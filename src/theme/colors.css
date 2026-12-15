@@ -19,4 +19,10 @@
   --color-border: #e5e7eb;
   --color-surface: #f6f7fb;
   --color-background: #ffffff;
+
+  /* Speech bubbles */
+  --color-bubble-blue: #eef5fd;
+  --color-bubble-purple: #f6f6fd;
+  --color-bubble-red: #fcf3ee;
+  --color-bubble-red-text: #e8281e;
 }

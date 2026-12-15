@@ -60,3 +60,53 @@
   font-size: var(--text-caption);
   line-height: var(--text-caption--line-height);
 }
+
+/* Soft ground shadow, drawn 81px below the element. Two layers fade it out towards the sides. */
+@utility mascot-shadow {
+  box-shadow:
+    0 81px 12px 4px rgba(0, 0, 0, 0.1),
+    0 81px 20px 8px rgba(0, 0, 0, 0.06);
+}
+
+/* Bottom tab bar. The negative margin lets the screen show behind its rounded top corners. */
+@utility tab-bar {
+  margin-top: -28px;
+  border-top-left-radius: 28px;
+  border-top-right-radius: 28px;
+  background-color: var(--color-background);
+  box-shadow: 0 -4px 16px rgba(13, 19, 43, 0.06);
+}
+
+/* Fill of the main auth button. Uses hex colors so the gradient also works on native. */
+@utility bg-button-gradient {
+  background-image: linear-gradient(90deg, #5b3bf6 0%, #5f43ee 50%, #7a5cf5 100%);
+}
+
+/* White box with a thin border, used for fields and social buttons. */
+@utility outline-card {
+  border-width: 1px;
+  border-color: var(--color-border);
+  border-radius: 16px;
+  background-color: var(--color-background);
+}
+
+/* Rounded search box with an icon and an auth-input inside. */
+@utility search-field {
+  height: 50px;
+  flex-direction: row;
+  align-items: center;
+  padding-inline: 16px;
+  border-width: 1px;
+  border-color: var(--color-border);
+  border-radius: 24px;
+  background-color: #fafafc;
+}
+
+/* Text field inside an outline-card or search-field. No line height, because it moves the text off-center on iOS. */
+@utility auth-input {
+  height: 28px;
+  padding: 0;
+  font-family: var(--font-poppins);
+  font-size: var(--text-body-large);
+  color: var(--color-text-primary);
+}
