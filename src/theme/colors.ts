@@ -36,4 +36,8 @@ export const colors = {
   planPurple: '#674DFA',
   planRed: '#FF6C6B',
   planRing: '#7D839C',
+
+  // Lesson cards
+  lessonDone: '#5FBF35',
+  lessonActive: '#FAF9FF',
 } as const;

@@ -1,6 +1,5 @@
 import type { Unit } from '@/types/learning';
 
-// Korean, German and Chinese have no units yet.
 export const units: Unit[] = [
   {
     id: 'en-unit-1',
@@ -49,5 +48,53 @@ export const units: Unit[] = [
     level: 'A1',
     title: 'First Words',
     description: 'Say hello and order at a café.',
+  },
+  {
+    id: 'ko-unit-1',
+    languageCode: 'ko',
+    order: 1,
+    level: 'A1',
+    title: 'First Words',
+    description: 'Say hello and introduce yourself.',
+  },
+  {
+    id: 'ko-unit-2',
+    languageCode: 'ko',
+    order: 2,
+    level: 'A1',
+    title: 'Out and About',
+    description: 'Order at a café, pay, and find your way.',
+  },
+  {
+    id: 'de-unit-1',
+    languageCode: 'de',
+    order: 1,
+    level: 'A1',
+    title: 'First Words',
+    description: 'Say hello and introduce yourself.',
+  },
+  {
+    id: 'de-unit-2',
+    languageCode: 'de',
+    order: 2,
+    level: 'A1',
+    title: 'Out and About',
+    description: 'Order at a café, pay, and find your way.',
+  },
+  {
+    id: 'zh-unit-1',
+    languageCode: 'zh',
+    order: 1,
+    level: 'A1',
+    title: 'First Words',
+    description: 'Say hello and introduce yourself.',
+  },
+  {
+    id: 'zh-unit-2',
+    languageCode: 'zh',
+    order: 2,
+    level: 'A1',
+    title: 'Out and About',
+    description: 'Order at a café, pay, and find your way.',
   },
 ];

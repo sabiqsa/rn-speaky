@@ -1,3 +1,5 @@
+import type { ImageProps } from 'expo-image';
+
 // To add a language: add its code here, then its details in data/languages.ts.
 export type LanguageCode = 'en' | 'es' | 'fr' | 'ja' | 'ko' | 'de' | 'zh';
 
@@ -78,6 +80,8 @@ export type Lesson = {
   order: number;
   title: string;
   goal: string;
+  /** Shown on the lesson card while the lesson is selected. */
+  image: ImageProps['source'];
   durationMinutes: number;
   xp: number;
   vocabulary: VocabularyItem[];

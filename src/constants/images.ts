@@ -1,5 +1,8 @@
 import aiTeacher from '@/assets/images/ai-teacher.svg';
 import apple from '@/assets/images/apple.svg';
+import bookmark from '@/assets/images/bookmark.svg';
+import cafeScene from '@/assets/images/cafe-scene.png';
+import cafeTable from '@/assets/images/cafe-table.svg';
 import earth from '@/assets/images/earth.png';
 import facebook from '@/assets/images/facebook.svg';
 import ghost from '@/assets/images/ghost.svg';
@@ -17,6 +20,9 @@ import treasure from '@/assets/images/treasure.png';
 export const images = {
   aiTeacher,
   apple,
+  bookmark,
+  cafeScene,
+  cafeTable,
   earth,
   facebook,
   ghost,
@@ -29,4 +35,8 @@ export const images = {
   sparkle,
   streakFire,
   treasure,
+
+  // Placeholder photos from Unsplash, until these lessons have their own drawings.
+  payment: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=200&h=200&fit=crop',
+  travel: 'https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=200&h=200&fit=crop',
 };

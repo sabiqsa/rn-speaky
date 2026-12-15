@@ -33,4 +33,8 @@
   --color-plan-purple: #674dfa;
   --color-plan-red: #ff6c6b;
   --color-plan-ring: #7d839c;
+
+  /* Lesson cards */
+  --color-lesson-done: #5fbf35;
+  --color-lesson-active: #faf9ff;
 }
