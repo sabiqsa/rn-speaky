@@ -1,0 +1,25 @@
+/* Keep in sync with typography.ts */
+@theme {
+  /* React Native needs one family name per weight, with no fallback list. */
+  --font-poppins: "Poppins-Regular";
+  --font-poppins-medium: "Poppins-Medium";
+  --font-poppins-semibold: "Poppins-SemiBold";
+  --font-poppins-bold: "Poppins-Bold";
+
+  --text-h1: 32px;
+  --text-h1--line-height: 1.2;
+  --text-h2: 24px;
+  --text-h2--line-height: 1.3;
+  --text-h3: 20px;
+  --text-h3--line-height: 1.3;
+  --text-h4: 16px;
+  --text-h4--line-height: 1.4;
+  --text-body-large: 16px;
+  --text-body-large--line-height: 1.6;
+  --text-body-medium: 14px;
+  --text-body-medium--line-height: 1.6;
+  --text-body-small: 13px;
+  --text-body-small--line-height: 1.6;
+  --text-caption: 11px;
+  --text-caption--line-height: 1.4;
+}
