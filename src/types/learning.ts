@@ -85,3 +85,11 @@ export type Lesson = {
   activities: Activity[];
   aiTeacher: AiTeacher;
 };
+
+export type Progress = {
+  dailyGoalXp: number;
+  streakDays: number;
+  completedLessonIds: string[];
+  /** The lesson planned for today, one for each language. */
+  todayLessonIds: string[];
+};

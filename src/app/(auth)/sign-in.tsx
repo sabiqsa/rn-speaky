@@ -1,11 +1,13 @@
 import { useSignIn } from '@clerk/expo';
 import { router } from 'expo-router';
+import { usePostHog } from 'posthog-react-native';
 
 import { AuthScreen, type AuthFormValues } from '@/components/auth-screen';
 import { getAuthErrorMessage } from '@/lib/clerk';
 
 export default function SignIn() {
   const { signIn } = useSignIn();
+  const posthog = usePostHog();
 
   // Users sign in with a code sent by email, so this screen has no password.
   async function handleSubmit({ email }: AuthFormValues) {
@@ -14,6 +16,7 @@ export default function SignIn() {
       return getAuthErrorMessage(error);
     }
 
+    posthog?.capture('sign_in_code_sent');
     router.push({ pathname: '/verify-code', params: { email, mode: 'sign-in' } });
     return null;
   }

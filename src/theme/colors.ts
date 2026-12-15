@@ -28,4 +28,12 @@ export const colors = {
   bubblePurple: '#F6F6FD',
   bubbleRed: '#FCF3EE',
   bubbleRedText: '#E8281E',
+
+  // Home cards
+  goal: '#FEF7EE',
+  goalTrack: '#FEE7CE',
+  goalFill: '#FE8606',
+  planPurple: '#674DFA',
+  planRed: '#FF6C6B',
+  planRing: '#7D839C',
 } as const;

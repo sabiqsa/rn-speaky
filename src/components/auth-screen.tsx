@@ -3,6 +3,7 @@ import { Link, router, type Href } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { SymbolView } from 'expo-symbols';
 import medium from 'expo-symbols/androidWeights/medium';
+import { usePostHog } from 'posthog-react-native';
 import { useState } from 'react';
 import {
   KeyboardAvoidingView,
@@ -61,6 +62,7 @@ export function AuthScreen({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const { startSSOFlow } = useSSO();
+  const posthog = usePostHog();
 
   function handleBack() {
     // There is nothing to go back to when the screen was opened from a deep link.
@@ -86,6 +88,7 @@ export function AuthScreen({
       if (createdSessionId && setActive) {
         // The root layout opens the home screen once the session is active.
         await setActive({ session: createdSessionId });
+        posthog?.capture('social_sign_in_completed', { strategy });
       } else if (signUp?.status === 'missing_requirements') {
         setErrorMessage('Your account needs more details before you can continue.');
       }

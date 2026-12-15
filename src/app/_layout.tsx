@@ -1,12 +1,14 @@
 import '../global.css';
 
-import { ClerkProvider, useAuth } from '@clerk/expo';
+import { ClerkProvider, useAuth, useUser } from '@clerk/expo';
 import { tokenCache } from '@clerk/expo/token-cache';
 import { useFonts } from 'expo-font';
-import { Stack } from 'expo-router';
+import { Stack, usePathname } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
-import { useEffect, useState } from 'react';
+import { PostHogProvider } from 'posthog-react-native';
+import { useEffect, useRef, useState } from 'react';
 
+import { posthog } from '@/lib/posthog';
 import { useLanguageStore } from '@/store/language-store';
 import { fontAssets } from '@/theme';
 
@@ -19,17 +21,40 @@ if (!publishableKey) {
 SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
-  return (
+  const pathname = usePathname();
+  const previousPathname = useRef<string | undefined>(undefined);
+
+  // Manual screen tracking for Expo Router, without raw route params that could contain PII.
+  useEffect(() => {
+    if (previousPathname.current !== pathname) {
+      posthog?.screen(pathname, {
+        previous_screen: previousPathname.current ?? null,
+      });
+      previousPathname.current = pathname;
+    }
+  }, [pathname]);
+
+  const appTree = (
     <ClerkProvider publishableKey={publishableKey!} tokenCache={tokenCache}>
       <RootNavigator />
     </ClerkProvider>
+  );
+
+  return posthog ? (
+    <PostHogProvider client={posthog} autocapture={{ captureScreens: false, captureTouches: true }}>
+      {appTree}
+    </PostHogProvider>
+  ) : (
+    appTree
   );
 }
 
 function RootNavigator() {
   // Native builds embed these fonts through app.json; this covers web and Expo Go.
   const [fontsLoaded, fontError] = useFonts(fontAssets);
-  const { isLoaded: isAuthLoaded, isSignedIn } = useAuth();
+  const { isLoaded: isAuthLoaded, isSignedIn, userId } = useAuth();
+  const { user } = useUser();
+  const identifiedUserId = useRef<string | null>(null);
   const [isLanguageLoaded, setIsLanguageLoaded] = useState(false);
   const hasLanguage = useLanguageStore((state) => state.selectedLanguage !== null);
 
@@ -44,6 +69,44 @@ function RootNavigator() {
     }
     loadLanguage();
   }, []);
+
+  // Identify with the stable Clerk user id once the user is known (sign-in, sign-up or restored session),
+  // and reset on sign-out so the next user starts clean. PII goes on the person, never on events.
+  useEffect(() => {
+    if (!isAuthLoaded || !posthog) {
+      return;
+    }
+    if (isSignedIn && userId) {
+      if (identifiedUserId.current !== userId) {
+        posthog.identify(userId);
+        posthog.logger.info('user session started');
+        identifiedUserId.current = userId;
+      }
+    } else if (identifiedUserId.current !== null) {
+      posthog.logger.info('user session ended');
+      posthog.reset();
+      identifiedUserId.current = null;
+    }
+  }, [isAuthLoaded, isSignedIn, userId]);
+
+  // Person properties arrive when Clerk's user object loads, so they are set separately from identify.
+  const primaryEmail = user?.primaryEmailAddress?.emailAddress;
+  const fullName = user?.fullName;
+  useEffect(() => {
+    if (!posthog || !userId || user?.id !== userId) {
+      return;
+    }
+    const properties: Record<string, string> = {};
+    if (primaryEmail) {
+      properties.email = primaryEmail;
+    }
+    if (fullName) {
+      properties.name = fullName;
+    }
+    if (Object.keys(properties).length > 0) {
+      posthog.identify(userId, properties);
+    }
+  }, [userId, user?.id, primaryEmail, fullName]);
 
   useEffect(() => {
     if (isReady) {

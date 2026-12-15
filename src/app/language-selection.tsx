@@ -2,6 +2,7 @@ import { router } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { SymbolView } from 'expo-symbols';
 import medium from 'expo-symbols/androidWeights/medium';
+import { usePostHog } from 'posthog-react-native';
 import { useState } from 'react';
 import { Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -17,6 +18,7 @@ import type { LanguageCode } from '@/types/learning';
 export default function LanguageSelection() {
   const [search, setSearch] = useState('');
   const { selectedLanguage, setSelectedLanguage } = useLanguageStore();
+  const posthog = usePostHog();
   // The choice is only saved when the user confirms it.
   const [selectedCode, setSelectedCode] = useState<LanguageCode>(selectedLanguage ?? 'es');
 
@@ -38,6 +40,10 @@ export default function LanguageSelection() {
   }
 
   function confirmLanguage() {
+    posthog?.capture('language_selected', {
+      language_code: selectedCode,
+      previous_language: selectedLanguage,
+    });
     setSelectedLanguage(selectedCode);
     goHome();
   }
@@ -120,6 +126,7 @@ export default function LanguageSelection() {
           )}
 
           <Pressable
+            testID="language-confirm-button"
             accessibilityRole="button"
             disabled={!canConfirm}
             className={`mt-4.5 h-14 items-center justify-center rounded-[20px] bg-lingua-deep-purple active:opacity-85 ${

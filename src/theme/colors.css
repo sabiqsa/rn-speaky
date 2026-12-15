@@ -25,4 +25,12 @@
   --color-bubble-purple: #f6f6fd;
   --color-bubble-red: #fcf3ee;
   --color-bubble-red-text: #e8281e;
+
+  /* Home cards */
+  --color-goal: #fef7ee;
+  --color-goal-track: #fee7ce;
+  --color-goal-fill: #fe8606;
+  --color-plan-purple: #674dfa;
+  --color-plan-red: #ff6c6b;
+  --color-plan-ring: #7d839c;
 }

@@ -1,5 +1,6 @@
 import { useSignIn, useSignUp } from '@clerk/expo';
 import { router, useLocalSearchParams } from 'expo-router';
+import { usePostHog } from 'posthog-react-native';
 import { useState } from 'react';
 import { KeyboardAvoidingView, Pressable, Text, TextInput, View } from 'react-native';
 
@@ -11,6 +12,7 @@ export default function VerifyCode() {
   const { email, mode } = useLocalSearchParams<{ email?: string; mode?: 'sign-in' | 'sign-up' }>();
   const { signIn } = useSignIn();
   const { signUp } = useSignUp();
+  const posthog = usePostHog();
   const [code, setCode] = useState('');
   const [isVerifying, setIsVerifying] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -22,6 +24,8 @@ export default function VerifyCode() {
         ? await signUp.verifications.verifyEmailCode({ code: completeCode })
         : await signIn.emailCode.verifyCode({ code: completeCode });
     if (error) {
+      posthog?.capture('auth_code_verification_failed', { mode: mode ?? null, reason: 'invalid_code' });
+      posthog?.logger.warn('auth code verification failed', { mode, reason: 'invalid_code' });
       return getAuthErrorMessage(error);
     }
 
@@ -29,11 +33,19 @@ export default function VerifyCode() {
     if (attempt.status !== 'complete') {
       // Clerk asks for something this app has no screen for, such as a username.
       console.warn('Clerk needs another step:', attempt.status);
+      posthog?.capture('auth_code_verification_failed', { mode: mode ?? null, reason: attempt.status });
+      posthog?.logger.warn('auth requires an unsupported extra step', { mode, status: attempt.status });
       return GENERIC_AUTH_ERROR;
     }
 
     // The root layout opens the home screen once the session is active.
     const { error: finalizeError } = await attempt.finalize();
+    if (!finalizeError) {
+      posthog?.capture('auth_code_verified', { mode: mode ?? null });
+      posthog?.logger.info('auth code verified', { mode });
+    } else {
+      posthog?.logger.error('auth session finalize failed', { mode });
+    }
     return finalizeError ? getAuthErrorMessage(finalizeError) : null;
   }
 

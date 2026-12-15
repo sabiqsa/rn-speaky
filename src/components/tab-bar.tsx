@@ -14,7 +14,6 @@ import { Image } from '@/components/image';
 import { images } from '@/constants/images';
 import { colors, typography } from '@/theme';
 
-const CIRCLE_SIZE = 52;
 const ICON_SIZE = 24;
 /** How far an inactive icon sits above the center, to leave room for its label. */
 const ICON_OFFSET = 10;
@@ -68,7 +67,7 @@ export function TabBar({ state, descriptors, emitter, navigateToTab, insets }: B
         <Animated.View
           style={[styles.circleSlot, { width: `${100 / state.routes.length}%` }, circleSlotStyle]}
         >
-          <View style={styles.circle} />
+          <View className="size-13 rounded-full bg-lingua-deep-purple" />
         </Animated.View>
 
         {state.routes.map((route, index) => {
@@ -178,12 +177,6 @@ const styles = StyleSheet.create({
     left: 0,
     alignItems: 'center',
     justifyContent: 'center',
-  },
-  circle: {
-    width: CIRCLE_SIZE,
-    height: CIRCLE_SIZE,
-    borderRadius: CIRCLE_SIZE / 2,
-    backgroundColor: colors.linguaDeepPurple,
   },
   icon: {
     width: ICON_SIZE,

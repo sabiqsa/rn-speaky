@@ -1,4 +1,5 @@
 import { router } from 'expo-router';
+import { usePostHog } from 'posthog-react-native';
 import { StatusBar } from 'expo-status-bar';
 import { SymbolView } from 'expo-symbols';
 import light from 'expo-symbols/androidWeights/light';
@@ -10,6 +11,8 @@ import { images } from '@/constants/images';
 import { colors } from '@/theme';
 
 export default function Onboarding() {
+  const posthog = usePostHog();
+
   return (
     // SafeAreaView does not support className. The mascot file reaches past the screen edge,
     // so the overflow is hidden.
@@ -42,7 +45,10 @@ export default function Onboarding() {
 
       <Pressable
         accessibilityRole="button"
-        onPress={() => router.push('/sign-up')}
+        onPress={() => {
+          posthog?.capture('onboarding_get_started_tapped');
+          router.push('/sign-up');
+        }}
         className="mx-[25px] mb-6 h-[76px] justify-center rounded-[20px] bg-lingua-deep-purple active:opacity-85"
       >
         {/* The design centers the label in the space left of the chevron. */}
