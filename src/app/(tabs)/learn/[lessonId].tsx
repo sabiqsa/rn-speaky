@@ -215,8 +215,10 @@ export default function AudioLesson() {
         </View>
 
         <View className="items-center pb-5 pt-3">
+          {/* The keys keep these two buttons apart. Otherwise letting go of the first could press the second. */}
           {isCallOpen ? (
             <CallButton
+              key="talk"
               label={isConnecting ? 'Menyiapkan…' : isTalking ? 'Mendengarkan…' : 'Tahan untuk berbicara'}
               isLoading={isConnecting}
               icon={{ ios: 'mic.fill', android: 'mic', web: 'mic' }}
@@ -231,6 +233,7 @@ export default function AudioLesson() {
             />
           ) : (
             <CallButton
+              key="start"
               label={status === 'error' ? 'Coba Lagi' : 'Mulai Panggilan'}
               icon={{ ios: 'phone.fill', android: 'call', web: 'call' }}
               tone="start"

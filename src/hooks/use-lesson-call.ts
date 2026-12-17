@@ -1,5 +1,6 @@
 import { useAuth, useUser } from '@clerk/expo';
 import { CallingState, hasAudio, type Call } from '@stream-io/video-react-native-sdk';
+import { useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useEffectEvent, useRef, useState } from 'react';
 
 import { AI_TEACHER_USER_ID } from '@/constants/stream';
@@ -178,17 +179,26 @@ export function useLessonCall(lessonId: string | undefined, languageCode: Langua
     return () => clearTimeout(timeout);
   }, [agentStatus]);
 
-  // Leaving the screen also ends the call.
-  useEffect(() => {
-    return () => {
-      attempt.current += 1;
-      stopAgent();
-      if (activeCall.current) {
-        closeCall(activeCall.current);
-        activeCall.current = null;
-      }
-    };
+  const end = useCallback(async () => {
+    attempt.current += 1;
+    const callToClose = activeCall.current;
+    activeCall.current = null;
+    stopAgent();
+    setErrorMessage(null);
+    setStatus('ended');
+    if (callToClose) {
+      await closeCall(callToClose);
+    }
   }, [stopAgent]);
+
+  // Leaving the screen also ends the call. Switching tabs counts too, because the screen then stays mounted.
+  useFocusEffect(
+    useCallback(() => {
+      return () => {
+        end();
+      };
+    }, [end]),
+  );
 
   async function start() {
     if (!user || !lessonId || !languageCode || activeCall.current) {
@@ -338,17 +348,14 @@ export function useLessonCall(lessonId: string | undefined, languageCode: Langua
     }
   }
 
-  async function end() {
-    attempt.current += 1;
-    const callToClose = activeCall.current;
-    activeCall.current = null;
-    stopAgent();
-    setErrorMessage(null);
-    setStatus('ended');
-    if (callToClose) {
-      await closeCall(callToClose);
+  // The talk button disappears when the teacher is gone, so its release never arrives.
+  const releaseButton = useEffectEvent(stopTalking);
+
+  useEffect(() => {
+    if (agentStatus === 'failed') {
+      releaseButton();
     }
-  }
+  }, [agentStatus]);
 
   return {
     call,
